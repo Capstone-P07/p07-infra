@@ -1,6 +1,7 @@
 services:
   db:
     image: pgvector/pgvector:pg16
+    platform: linux/amd64
     container_name: p07-postgres
     restart: always
     environment:
@@ -16,7 +17,8 @@ services:
       - p07-network
 
   redis:
-    image: redis:8.6.2-alpine
+    image: redis:7-alpine
+    platform: linux/amd64
     container_name: p07-redis
     restart: always
     ports:
